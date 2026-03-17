@@ -1,3 +1,4 @@
+import Basket from "./basket.js";
 export default class Game {
 
    #canvas;
@@ -6,6 +7,7 @@ export default class Game {
       this.#canvas = canvas;
       // à compléter
       this.context = canvas.getContext('2d');
+      this.basket = new Basket(canvas.width / 2, canvas.height / 2, 0, 0, false);
       this.eggs = [];
       this.rockets = [];
       this.score = 0;

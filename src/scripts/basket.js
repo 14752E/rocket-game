@@ -1,4 +1,5 @@
 import basketImgSrc from './assets/images/basket.png';
+import Mobile from "./mobile.js";
 export default class Basket extends Mobile {
     constructor(x, y, deltaX = 0, deltaY = 0, moving) {
         super(x, y, deltaX, deltaY);

@@ -1,6 +1,6 @@
 export default class Mobile {
     static MOBILE_WIDTH = 50;
-    constructor(x, y, deltaX = 0, deltaY = 0) {
+    constructor(x, y, deltaX = 0, deltaY = 0, source) {
         this.x = x;
         this.y = y;
         this.deltaX = deltaX;
@@ -31,7 +31,6 @@ export default class Mobile {
         if ((newY < 0) || ((newY + Mobile.MOBILE_WIDTH) > canvas.height)) {
             this.deltaY = -this.deltaY;
         }
-
         this.x += this.deltaX;
         this.y += this.deltaY;
     }
