@@ -3,7 +3,7 @@ export default class Basket extends Mobile {
     constructor(x, y, deltaX = 0, deltaY = 0, moving) {
         super(x, y, deltaX, deltaY);
         this.src = basketImgSrc;
-        this.moving = moving;
+        this.moving = false;
     }
 
     moveUp(canvas) {

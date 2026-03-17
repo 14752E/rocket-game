@@ -1,3 +1,4 @@
+
 // importation de la classe Game.js
 import Game from './game.js';
 
@@ -6,9 +7,10 @@ import Game from './game.js';
 const init = () => {
    const canvas = document.getElementById("playfield");
    const game = new Game(canvas);
-   document.getElementById("StopAndStartGame").addEventListener("click", () => game.animate  ());
+
    alert('Complétez la fonction init(), la classe Game et les autres classes demandée');
 }
+
 init();
 
 //

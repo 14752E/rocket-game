@@ -1,14 +1,11 @@
-
 export default class Game {
 
-   canvas;
+   #canvas;
    // à compléter
-
    constructor(canvas) {
-      this.canvas = canvas;
+      this.#canvas = canvas;
       // à compléter
-      this.context = this.canvas.getContext('2d');
-      this.basket = this.basket;
+      this.context = canvas.getContext('2d');
       this.eggs = [];
       this.rockets = [];
       this.score = 0;
@@ -16,7 +13,7 @@ export default class Game {
 
    /** donne accès au canvas correspondant à la zone de jeu */
    get canvas() {
-      return this.canvas;
+      return this.#canvas;
    }
    
    animate() {
@@ -32,6 +29,5 @@ export default class Game {
 
    }
 }
-
 
 
