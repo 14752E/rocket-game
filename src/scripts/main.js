@@ -1,5 +1,6 @@
 
 // importation de la classe Game.js
+import Basket from './basket.js';
 import Game from './game.js';
 
 
@@ -7,7 +8,8 @@ import Game from './game.js';
 const init = () => {
    const canvas = document.getElementById("playfield");
    const game = new Game(canvas);
-   document.getElementById("stopAndStartGame").addEventListener("click", () => game.animate() );
+   document.getElementById("stopAndStartGame").addEventListener("click", () => game.startAndStop());
+   
 }
 
 init();

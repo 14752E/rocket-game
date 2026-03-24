@@ -1,18 +1,18 @@
+import src from './assets/images/basket.png';
 export default class Mobile {
     static MOBILE_WIDTH = 50;
-    constructor(x, y, deltaX = 0, deltaY = 0, source) {
+    constructor(x, y, deltaX = 0, deltaY = 0) {
         this.x = x;
         this.y = y;
         this.deltaX = deltaX;
         this.deltaY = deltaY;
-        this.source = source;
         this.image = this.#createImage();
     }
 
     #createImage() {
         const img = new Image();
 	    img.width = Mobile.MOBILE_WIDTH;
-	    img.src = this.source;
+	    img.src = this.src;
 	    return img;
     }
 

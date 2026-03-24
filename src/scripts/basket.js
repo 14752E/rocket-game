@@ -1,12 +1,10 @@
-import basketImgSrc from './assets/images/basket.png';
 import Mobile from "./mobile.js";
 export default class Basket extends Mobile {
+    static BASKET_WIDTH = 48;
     constructor(x, y, deltaX = 0, deltaY = 0, moving) {
         super(x, y, deltaX, deltaY);
-        this.src = basketImgSrc;
         this.moving = false;
     }
-
     moveUp(canvas) {
         if (this.y < canvas.height - this.image.height) {
             this.y  = this.y + this.deltaY;
@@ -30,4 +28,5 @@ export default class Basket extends Mobile {
             this.x  = this.x + this.deltaX;
         }
     }
+    
 }
