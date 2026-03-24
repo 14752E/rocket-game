@@ -1,8 +1,10 @@
+
 import Basket from "./basket.js";
+
 export default class Game {
 
    #canvas;
-   // à compléter
+   
    constructor(canvas) {
       this.#canvas = canvas;
       // à compléter
@@ -31,5 +33,4 @@ export default class Game {
 
    }
 }
-
 
