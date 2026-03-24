@@ -1,4 +1,3 @@
-import src from './assets/images/basket.png';
 export default class Mobile {
     static MOBILE_WIDTH = 50;
     constructor(x, y, deltaX = 0, deltaY = 0) {
