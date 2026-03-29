@@ -36,7 +36,7 @@ export default class Game {
          rocket.move(this.#canvas);
       });
 
-      this.changeScore();
+      this.manageCollisions();
 
       this.basket.draw(this.context);
 
@@ -152,7 +152,7 @@ export default class Game {
       }
    }
 
-   changeScore() {
+   manageCollisions() {
       let removeEgg = [];
       this.eggs.forEach((egg, index) => {
          if (egg.collisionWith(this.basket)) {
@@ -160,6 +160,14 @@ export default class Game {
             document.getElementById("score").textContent = this.score;
             removeEgg.push(egg);
          };
+         this.rockets.forEach((rocket) => {
+            if (egg.collisionWith(rocket)) {
+               removeEgg.push(egg);
+            }
+         });
+         if (egg.y > this.canvas.height) {
+            removeEgg.push(egg);
+         }
       });
       this.rockets.forEach((rocket, index) => {
          if (rocket.collisionWith(this.basket)) {
@@ -173,9 +181,11 @@ export default class Game {
             if(this.health===0) {
                document.getElementById("life-3").style.visibility = "hidden";
             }
-
             this.score = (this.score - 500);
             document.getElementById("score").textContent = this.score;
+            removeEgg.push(rocket);
+         }
+         if (rocket.x > this.canvas.width) {
             removeEgg.push(rocket);
          }
       });
