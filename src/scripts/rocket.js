@@ -1,7 +1,15 @@
+import rocketSrc from './assets/images/rocket.png';
+import Mobile from "./mobile";
 export default class Rocket extends Mobile {
-    constructor(x, y, deltaX = 0, deltaY = 0) {
-        super(x, y, deltaY);
-        this.deltaX = 6;
-        this.src = './assets/images/rocket.png';
+    constructor(x, y) {
+        super(x, y, 6, 0);
+        this.src = rocketSrc;
+    }
+
+    move(canvas) {
+        if (!this.image || !this.image.complete) {
+            return
+        }
+        this.x += this.deltaX;
     }
 }

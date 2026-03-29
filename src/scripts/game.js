@@ -1,6 +1,7 @@
 import Basket from "./basket.js";
 import KeyManager from "./keyManager.js";
 import Egg from "./egg.js";
+import Rocket from "./rocket.js";
 
 export default class Game {
 
@@ -15,6 +16,7 @@ export default class Game {
       this.animation = null;
       this.keyManager = new KeyManager();
       this.eggInterval = null;
+      this.health = 3;
    }
 
    /** donne accès au canvas correspondant à la zone de jeu */
@@ -37,12 +39,17 @@ export default class Game {
       this.changeScore();
 
       this.basket.draw(this.context);
+
       this.eggs.forEach(egg => {
          egg.draw(this.context);
       });
       this.rockets.forEach(rocket => {
          rocket.draw(this.context);
       });
+      if (this.health <= 0) {
+         this.gameOver();
+         return;
+      }
       this.animation = window.requestAnimationFrame(()=>this.animate());
    }
 
@@ -51,9 +58,11 @@ export default class Game {
          window.cancelAnimationFrame(this.animation);
          this.animation = null;
          this.removeEggInterval();
+         this.removeRocketInterval
       } else {
          this.animation = window.requestAnimationFrame(()=>this.animate());
          this.setEggInterval();
+         this.setRocketInterval();
       }
    }
 
@@ -99,7 +108,8 @@ export default class Game {
          case "Up":
             this.keyManager.upReleased();
             break;
-         default: return;
+         default: 
+            return;
       }
       event.preventDefault();
 }
@@ -125,6 +135,23 @@ export default class Game {
       }
    }
 
+   addRocket() {
+      this.rockets.push(new Rocket(0,this.alea(this.canvas.height)));
+   }
+
+   setRocketInterval() {
+      this.rocketInterval = setInterval(()=> {
+          if (Math.random()<0.5) this.addRocket();
+      }, 1000);
+   }
+
+   removeRocketInterval() {
+      if (this.rocketInterval) {
+         clearInterval(this.rocketInterval);
+         this.rocketInterval=null;
+      }
+   }
+
    changeScore() {
       let removeEgg = [];
       this.eggs.forEach((egg, index) => {
@@ -134,7 +161,33 @@ export default class Game {
             removeEgg.push(egg);
          };
       });
+      this.rockets.forEach((rocket, index) => {
+         if (rocket.collisionWith(this.basket)) {
+            this.health = (this.health - 1);
+            if(this.health===2) {
+               document.getElementById("life-1").style.visibility = "hidden";
+            }
+            if(this.health===1) {
+               document.getElementById("life-2").style.visibility = "hidden";
+            }
+            if(this.health===0) {
+               document.getElementById("life-3").style.visibility = "hidden";
+            }
+
+            this.score = (this.score - 500);
+            document.getElementById("score").textContent = this.score;
+            removeEgg.push(rocket);
+         }
+      });
+
       this.eggs = this.eggs.filter(egg => !removeEgg.includes(egg));
+      this.rockets = this.rockets.filter(rocket => !removeEgg.includes(rocket));
    }
+
+   gameOver() {
+      this.startAndStop();
+      alert("Game Over, no more health left");
+   }
+
 }
 
