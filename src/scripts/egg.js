@@ -1,15 +1,17 @@
+import Mobile from "./mobile";
+import blueEgg from "./assets/images/blue-egg.png";
+import greenEgg from "./assets/images/green-egg.png";
+import yellowEgg from "./assets/images/yellow-egg.png";
 export default class Egg extends Mobile {
-    constructor(x, y, deltaX = 0, deltaY = 0) {
-        super(x, y);
-        this.deltaX = 0;
-        this.deltaY = 4;
-        const rand = randomInt(0, 2);
+    constructor(x, y) {
+        super(x, y, 0, 4);
+        const rand = Math.floor(Math.random() * 3);
         if (rand === 0) {
-            this.src = './assets/images/blue-egg.png';
+            this.src = blueEgg;
         } else if (rand === 1) {
-            this.src = './assets/images/green-egg.png';
+            this.src = greenEgg;
         } else {
-            this.src = './assets/images/yellow-egg.png';
+            this.src = yellowEgg;
         }
     }
 }

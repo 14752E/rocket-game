@@ -1,5 +1,6 @@
 import Basket from "./basket.js";
 import KeyManager from "./keyManager.js";
+import Egg from "./egg.js";
 
 export default class Game {
 
@@ -13,6 +14,7 @@ export default class Game {
       this.score = 0;
       this.animation = null;
       this.keyManager = new KeyManager();
+      this.eggInterval = null;
    }
 
    /** donne accès au canvas correspondant à la zone de jeu */
@@ -40,13 +42,14 @@ export default class Game {
       if(this.animation) {
          window.cancelAnimationFrame(this.animation);
          this.animation = null;
+         this.removeEggInterval();
       } else {
-         this.animation = window.requestAnimationFrame(()=>this.animate());/*this.animate.bind(this)*/
+         this.animation = window.requestAnimationFrame(()=>this.animate());
+         this.setEggInterval();
       }
    }
 
    keyDownActionHandler(event) {
-      console.log('keydown', event.key);
       switch (event.key) {
          case "ArrowLeft":
          case "Left":
@@ -98,7 +101,20 @@ export default class Game {
    } 
    
    addEgg() {
-      this.eggs.push(new Egg(this.alea(this.canvas.width), this.alea(this.canvas.height)));
+      this.eggs.push(new Egg(this.alea(this.canvas.width), 0));
+   }
+
+   setEggInterval() {
+      this.eggInterval = setInterval(()=> {
+          if (Math.random()<0.75) this.addEgg();
+      }, 1000);
+   }
+
+   removeEggInterval() {
+      if (this.eggInterval) {
+         clearInterval(this.eggInterval);
+         this.eggInterval=null;
+      }
    }
 }
 

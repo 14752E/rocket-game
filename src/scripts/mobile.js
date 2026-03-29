@@ -25,6 +25,9 @@ export default class Mobile {
 
 
     move(canvas) {
+        if (!this.image || !this.image.complete) {
+            return
+        }
         this.x += this.deltaX;
         this.y += this.deltaY;
     }
