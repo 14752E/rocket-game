@@ -5,7 +5,8 @@ export default class Mobile {
         this.y = y;
         this.deltaX = deltaX;
         this.deltaY = deltaY;
-        this.image = this.#createImage();
+        this.image = null;
+        this.src = null;
     }
 
     #createImage() {
@@ -16,6 +17,9 @@ export default class Mobile {
     }
 
     draw(context) {
+        if (!this.image) {
+            this.image = this.#createImage();
+        }
         context.drawImage(this.image, this.x, this.y);
     }
 
