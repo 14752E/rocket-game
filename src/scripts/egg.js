@@ -14,4 +14,12 @@ export default class Egg extends Mobile {
             this.src = yellowEgg;
         }
     }
+
+    move(canvas) {
+        if (!this.image || !this.image.complete) {
+            return
+        }
+
+        this.y += this.deltaY;
+    }
 }

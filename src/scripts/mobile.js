@@ -32,5 +32,10 @@ export default class Mobile {
         this.y += this.deltaY;
     }
 
-
+    collisionWith(basket) {
+        if (!this.image || !this.image.complete || !basket.image || !basket.image.complete) {
+            return false;
+        }
+        return (this.x < basket.x + basket.image.width) && (this.x + this.image.width > basket.x) && (this.y < basket.y + basket.image.height) && (this.y + this.image.height > basket.y);
+    }
 }

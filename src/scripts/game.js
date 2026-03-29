@@ -26,16 +26,24 @@ export default class Game {
       this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
       this.basket.handleMoveKeys(this.keyManager);
       this.basket.move(this.#canvas);
-      this.basket.draw(this.context);
-      this.animation = window.requestAnimationFrame(()=>this.animate());
+      
       this.eggs.forEach(egg => {
          egg.move(this.#canvas);
-         egg.draw(this.context);
       });
       this.rockets.forEach(rocket => {
          rocket.move(this.#canvas);
+      });
+
+      this.changeScore();
+
+      this.basket.draw(this.context);
+      this.eggs.forEach(egg => {
+         egg.draw(this.context);
+      });
+      this.rockets.forEach(rocket => {
          rocket.draw(this.context);
       });
+      this.animation = window.requestAnimationFrame(()=>this.animate());
    }
 
    startAndStop() {
@@ -115,6 +123,18 @@ export default class Game {
          clearInterval(this.eggInterval);
          this.eggInterval=null;
       }
+   }
+
+   changeScore() {
+      let removeEgg = [];
+      this.eggs.forEach((egg, index) => {
+         if (egg.collisionWith(this.basket)) {
+            this.score = (this.score + 100);
+            document.getElementById("score").textContent = this.score;
+            removeEgg.push(egg);
+         };
+      });
+      this.eggs = this.eggs.filter(egg => !removeEgg.includes(egg));
    }
 }
 
