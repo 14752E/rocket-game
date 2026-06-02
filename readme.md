@@ -1,5 +1,5 @@
-# TP 3 : Projet 1 - starship
-
+# ROCKET GAME   
+**Projet réalisé dans le cadre de l'UE JavaScript de la L2 Informatique de l'Université de Lille.**
 ## Votre travail
 
 Expliquez ici comment exécuter votre projet. Vous pouvez également ajouter toute précision utile sur votre travail.  
